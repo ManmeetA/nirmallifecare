@@ -151,11 +151,11 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
       {/* Tabs */}
       {p && (
         <section className="container-x pb-10">
-          <div className="flex gap-1 overflow-x-auto border-b border-line" role="tablist">
+          <div className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist">
             {TABS.map((t) => (
               <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`relative shrink-0 px-5 py-3.5 text-sm font-medium transition ${tab === t ? 'text-ink' : 'text-muted hover:text-ink'}`}>
                 {t}
-                {tab === t && <motion.span layoutId="pd-tab" className="absolute inset-x-0 -bottom-px h-0.5 bg-brand" />}
+                {tab === t && <motion.span layoutId="pd-tab" className="absolute inset-x-0 bottom-0 h-0.5 bg-brand" />}
               </button>
             ))}
           </div>
