@@ -25,9 +25,10 @@ export const site = {
   since: '2024',
 
   hours: '[Mon–Sat, 10:00–19:00]',
-  replyWithin: '[X] hours',
-  dispatchDays: '[X] working days',
-  paymentTerms: '[Terms]',
+  // Promises shown to buyers — change here once the business confirms exact figures.
+  replyWithin: 'one working day',
+  dispatchDays: 'Confirmed with your quote',
+  paymentTerms: 'As agreed on your quote',
   contactPerson: 'Shashi Singh',
   designation: 'Proprietor',
   // Exactly as on the GST registration certificate (Form REG-06, principal place of business).

@@ -92,7 +92,7 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
               <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="text-3xl font-extrabold text-brand">{formatPrice(p)}</span>
                 {p.price != null && <span className="text-muted">per {p.unit.toLowerCase()}</span>}
-                <span className="text-sm text-muted">· Minimum order {p.moq ?? '[MOQ]'} {p.unit.toLowerCase()}{p.unit === 'Box' ? 'es' : 's'}</span>
+                {p.moq != null && <span className="text-sm text-muted">· Minimum order {p.moq} {p.unit.toLowerCase()}{p.unit === 'Box' ? 'es' : 's'}</span>}
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-line p-4 text-sm sm:grid-cols-3">
@@ -193,8 +193,10 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
               {tab === 'Shipping & ordering' && (
                 <ul className="space-y-3">
                   {[
-                    `Minimum order: ${p.moq ?? '[MOQ]'} ${p.unit.toLowerCase()}s. Slab pricing available for larger quantities.`,
-                    `Dispatch within ${site.dispatchDays} of payment confirmation, with tracking.`,
+                    p.moq != null
+                      ? `Minimum order: ${p.moq} ${p.unit.toLowerCase()}${p.unit === 'Box' ? 'es' : 's'}. Slab pricing available for larger quantities.`
+                      : 'Order quantities to suit your need, with slab pricing for larger quantities.',
+                    'Dispatch timeline confirmed with your quote; shipped with tracking.',
                     'Batch number and expiry date printed on every GST invoice.',
                     'Packed to protect strips and vials; cold-chain packing on request.',
                     'Export orders ship with the required documentation.',
