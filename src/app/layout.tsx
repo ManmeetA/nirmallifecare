@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   // Paste the code from Google Search Console → Settings → Ownership verification → HTML tag.
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
+  verification: process.env.NEXT_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_GOOGLE_SITE_VERIFICATION } : undefined,
   formatDetection: { telephone: false },
 }
 

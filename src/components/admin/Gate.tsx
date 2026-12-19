@@ -24,7 +24,7 @@ const Code = ({ children }: { children: React.ReactNode }) => (
   <pre className="overflow-x-auto rounded-xl bg-ink p-4 text-xs leading-relaxed text-white/90">{children}</pre>
 )
 
-/** Shown when NEXT_PUBLIC_SUPABASE_* env vars are missing. */
+/** Shown when NEXT_SUPABASE_* env vars are missing. */
 export function SetupNotice() {
   return (
     <Frame icon={<Database className="size-5" />} title="Connect Supabase to use the admin">
@@ -34,7 +34,7 @@ export function SetupNotice() {
         <li>In the SQL editor, run <b>supabase/migrations/…_init.sql</b>, then <b>supabase/seed.sql</b>.</li>
         <li>Copy the project URL and anon (publishable) key into <b>.env.local</b>:</li>
       </ol>
-      <Code>{`NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co\nNEXT_PUBLIC_SUPABASE_ANON_KEY=<anon or publishable key>`}</Code>
+      <Code>{`NEXT_SUPABASE_URL=https://<project>.supabase.co\nNEXT_SUPABASE_ANON_KEY=<anon or publishable key>`}</Code>
       <p>Restart the dev server, then create your admin user — see the README.</p>
     </Frame>
   )

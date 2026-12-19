@@ -1,7 +1,7 @@
 /**
  * Data access for the public site (runs in the browser).
  *
- * With NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY set, every call
+ * With NEXT_SUPABASE_URL / NEXT_SUPABASE_ANON_KEY set, every call
  * reads from / writes to Supabase (access is enforced by RLS — see
  * supabase/migrations). Without them, it falls back to the starter catalog in
  * src/data so the site still runs locally. Pages only ever call `api.*`.

@@ -26,8 +26,8 @@ Without Supabase keys the public site runs on the starter catalog in `src/data/`
    This also creates the public `product-images` storage bucket.
 3. **Add the keys.** Copy `.env.example` to `.env.local` and fill in Project Settings → API:
    ```
-   NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon or publishable key>
+   NEXT_SUPABASE_URL=https://<project>.supabase.co
+   NEXT_SUPABASE_ANON_KEY=<anon or publishable key>
    ```
    Never use the `service_role` / secret key here — everything works through RLS with the public key.
 4. **Lock down sign-ups.** Authentication → Sign In / Providers → turn **off** “Allow new users to sign up”.

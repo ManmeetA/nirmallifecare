@@ -3,10 +3,10 @@ import type { Category, Product } from './types'
 
 /**
  * Public URL of the live site, used for canonical links, sitemap.xml, robots.txt and
- * structured data. Set NEXT_PUBLIC_SITE_URL (e.g. https://www.nirmallifecare.com) in
+ * structured data. Set NEXT_SITE_URL (e.g. https://www.nirmallifecare.com) in
  * the production environment — search engines need absolute, final URLs.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
+export const SITE_URL = (process.env.NEXT_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
 
 export const absolute = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 

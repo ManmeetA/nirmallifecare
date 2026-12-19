@@ -26,9 +26,9 @@ const env = Object.fromEntries(
     .filter((l) => /^\s*[A-Z0-9_]+\s*=/.test(l))
     .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 )
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-if (!url || !anonKey) throw new Error('NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY missing in .env.local')
+const url = process.env.NEXT_SUPABASE_URL || env.NEXT_SUPABASE_URL
+const anonKey = process.env.NEXT_SUPABASE_ANON_KEY || env.NEXT_SUPABASE_ANON_KEY
+if (!url || !anonKey) throw new Error('NEXT_SUPABASE_URL / NEXT_SUPABASE_ANON_KEY missing in .env.local')
 
 // --- prompt helpers (password is not echoed) -----------------------------------
 function ask(question, hidden = false) {
