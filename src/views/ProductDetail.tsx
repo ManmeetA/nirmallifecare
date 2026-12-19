@@ -59,7 +59,7 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
               <div className="group relative">
                 <AnimatePresence mode="wait">
                   <motion.div key={thumb} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-                    <ProductMedia product={p} className="aspect-square rounded-3xl border border-line" artClass={`size-1/2 ${thumb % 2 ? '-rotate-12' : ''}`} />
+                    <ProductMedia product={p} index={thumb} className="aspect-square rounded-3xl border border-line" artClass={`size-1/2 ${thumb % 2 ? '-rotate-12' : ''}`} />
                   </motion.div>
                 </AnimatePresence>
                 <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand shadow backdrop-blur">{formLabel(p)}</span>
@@ -68,13 +68,16 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
           ) : (
             <Skeleton className="aspect-square rounded-3xl" />
           )}
+          {/* Real photos: one thumbnail per photo (none when there is only one). Illustrations: 4 decorative views. */}
+          {(!p?.images?.length || p.images.length > 1) && (
           <div className="mt-4 grid grid-cols-4 gap-3">
-            {[0, 1, 2, 3].map((i) => (
+            {(p?.images?.length ? p.images.map((_, i) => i) : [0, 1, 2, 3]).map((i) => (
               <button key={i} onClick={() => setThumb(i)} className={`overflow-hidden rounded-2xl border-2 transition ${thumb === i ? 'border-brand shadow-lg shadow-brand/20' : 'border-transparent opacity-70 hover:opacity-100'}`} aria-label={`View image ${i + 1}`}>
-                {p ? <ProductMedia product={p} className="aspect-square" artClass={`size-1/2 ${i % 2 ? '-rotate-12' : ''}`} /> : <Skeleton className="aspect-square" />}
+                {p ? <ProductMedia product={p} index={i} className="aspect-square" artClass={`size-1/2 ${i % 2 ? '-rotate-12' : ''}`} /> : <Skeleton className="aspect-square" />}
               </button>
             ))}
           </div>
+          )}
         </div>
 
         {/* Buy box */}

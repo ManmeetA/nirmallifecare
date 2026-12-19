@@ -6,15 +6,16 @@ import Link from 'next/link'
 import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { ChevronRight, Star } from 'lucide-react'
 
-export function Logo({ light = false, sub = true }: { light?: boolean; sub?: boolean }) {
+/** compact: smaller mark and wordmark for narrow spots such as the 256px admin sidebar. */
+export function Logo({ light = false, sub = true, compact = false }: { light?: boolean; sub?: boolean; compact?: boolean }) {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-2.5 leading-none" aria-label="Nirmal Lifecare — home">
+    <Link href="/" className={`group flex shrink-0 items-center leading-none ${compact ? 'gap-2' : 'gap-2.5'}`} aria-label="Nirmal Lifecare — home">
       {/* "NRL" device from the trade-mark application (No. 6715198) */}
-      <span className={`grid shrink-0 place-items-center transition-transform duration-500 group-hover:scale-105 ${light ? 'rounded-xl bg-white px-1.5 py-1' : ''}`}>
-        <Image src="/brand/nrl-mark.png" alt="" width={211} height={104} priority className="h-8 w-auto sm:h-9" />
+      <span className={`grid shrink-0 place-items-center transition-transform duration-500 group-hover:scale-105 ${light ? (compact ? 'rounded-lg bg-white px-1 py-0.5' : 'rounded-xl bg-white px-1.5 py-1') : ''}`}>
+        <Image src="/brand/nrl-mark.png" alt="" width={211} height={104} priority className={compact ? 'h-7 w-auto' : 'h-8 w-auto sm:h-9'} />
       </span>
       <span>
-        <span className="block whitespace-nowrap text-[1.2rem] font-extrabold tracking-tight sm:text-[1.4rem]">
+        <span className={`block whitespace-nowrap font-extrabold tracking-tight ${compact ? 'text-[1.05rem]' : 'text-[1.2rem] sm:text-[1.4rem]'}`}>
           <span className={light ? 'text-white' : 'text-ink'}>Nirmal</span>{' '}
           <span className={`bg-clip-text text-transparent transition-[background-position] duration-700 [background-size:200%_auto] group-hover:[background-position:100%_0] ${light ? 'bg-gradient-to-r from-amber via-[#f7c46f] to-amber' : 'bg-gradient-to-r from-brand via-brand-400 to-amber'}`}>Lifecare</span>
           <sup className={`ml-0.5 text-[9px] font-semibold ${light ? 'text-white/50' : 'text-muted'}`}>™</sup>

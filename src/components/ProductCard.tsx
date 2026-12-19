@@ -27,13 +27,14 @@ const LABEL: Record<Form, string> = {
 }
 export const formLabel = (p: Product) => LABEL[formOf(p)]
 
-export function ProductMedia({ product, className = '', artClass = 'size-24' }: { product: Product; className?: string; artClass?: string }) {
-  const img = product.images?.[0]
+export function ProductMedia({ product, className = '', artClass = 'size-24', index = 0 }: { product: Product; className?: string; artClass?: string; index?: number }) {
+  const img = product.images?.[index] ?? product.images?.[0]
   return (
     <div className={`relative grid place-items-center overflow-hidden bg-gradient-to-br from-mist to-mint/60 ${className}`}>
       <div className="absolute inset-0 grid-dots opacity-60" />
       {img ? (
-        <img src={img} alt={product.name} className="relative size-full object-cover" loading="lazy" />
+        // Absolutely positioned so a tall carton or bottle fits inside the box instead of setting its height.
+        <img src={img} alt={product.name} className="absolute inset-0 size-full rounded-lg bg-white object-contain p-2 shadow-sm transition-transform duration-500 group-hover:scale-105" loading="lazy" />
       ) : (
         <ProductArt form={formOf(product)} className={`relative drop-shadow-lg transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${artClass}`} />
       )}
@@ -91,11 +92,9 @@ export function ProductRow({ product, index = 0 }: { product: Product; index?: n
   const href = `/products/${product.category}/${product.slug}`
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, x: -16 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.35, delay: index * 0.05 }}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, delay: index * 0.03, ease: [0.22, 1, 0.36, 1] }}
       className="group card grid gap-5 p-4 transition-all duration-300 hover:border-brand/40 hover:shadow-xl hover:shadow-brand/5 sm:grid-cols-[160px_1fr_auto] sm:p-5"
     >
       <Link href={href} aria-label={product.name}>
@@ -105,7 +104,7 @@ export function ProductRow({ product, index = 0 }: { product: Product; index?: n
         <Link href={href} className="text-lg font-semibold hover:text-brand">
           {product.name}
         </Link>
-        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-3">
+        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-sm [overflow-wrap:anywhere] md:grid-cols-3">
           <div>
             <dt className="text-muted">Strength</dt>
             <dd className="font-medium">{product.strength}</dd>

@@ -31,7 +31,7 @@ function Sidebar({ email, newCount, onNavigate }: { email: string; newCount: num
       <div className="relative overflow-hidden px-5 py-6">
         <div className="absolute -right-10 -top-10 size-40 rounded-full bg-brand/40 blur-3xl" />
         <div className="relative">
-          <Logo light sub={false} />
+          <Logo light compact sub={false} />
           <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-amber">Admin</p>
         </div>
       </div>

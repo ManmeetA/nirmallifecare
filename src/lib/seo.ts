@@ -100,7 +100,7 @@ export function productJsonLd(p: Product, c?: Category) {
     sku: p.slug,
     category: c?.name,
     description: p.description || `${p.name} (${p.composition}, ${p.strength}, ${p.pack}) — wholesale supply from ${site.name}, ${LOCATION}.`,
-    image: p.images?.length ? p.images : [absolute('/brand/nirmal-lifecare-logo.png')],
+    image: p.images?.length ? p.images.map((src) => (src.startsWith('/') ? absolute(src) : src)) : [absolute('/brand/nirmal-lifecare-logo.png')],
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Composition', value: p.composition },
       { '@type': 'PropertyValue', name: 'Strength', value: p.strength },

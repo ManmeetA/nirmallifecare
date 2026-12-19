@@ -126,7 +126,17 @@ export default function ProductsTable() {
           <>
             {/* Desktop table */}
             <div className="hidden overflow-x-auto md:block">
-              <table className="w-full text-sm">
+              <table className="w-full table-fixed text-sm">
+                {/* Fixed layout: the product column takes the space left over and long text truncates instead of widening the page. */}
+                <colgroup>
+                  <col />
+                  <col className="w-40" />
+                  <col className="w-28" />
+                  <col className="w-24" />
+                  <col className="w-20" />
+                  <col className="w-28" />
+                  <col className="w-32" />
+                </colgroup>
                 <thead className="bg-mist/50 text-left text-xs uppercase tracking-wider text-muted">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Product</th>
@@ -143,10 +153,10 @@ export default function ProductsTable() {
                     {list.map((p) => (
                       <motion.tr key={p.id} layout exit={{ opacity: 0 }} className="group transition hover:bg-mist/40">
                         <td className="px-4 py-3">
-                          <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3">
+                          <Link href={`/admin/products/${p.id}`} className="flex min-w-0 items-center gap-3" title={`${p.name}\n${p.composition} · ${p.strength} · ${p.pack}`}>
                             <ProductMedia product={p} className="size-12 shrink-0 rounded-lg" artClass="size-8" />
                             <span className="min-w-0">
-                              <span className="block font-semibold group-hover:text-brand">{p.name}</span>
+                              <span className="block truncate font-semibold group-hover:text-brand">{p.name}</span>
                               <span className="block truncate text-xs text-muted">{p.composition} · {p.strength} · {p.pack}</span>
                             </span>
                           </Link>

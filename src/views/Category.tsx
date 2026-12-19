@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { notFound, useParams, usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -62,6 +62,19 @@ export default function Category({ search = false, initialCategory }: { search?:
     const qs = next.toString()
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
   }
+  // Page change: bring the top of the results into view smoothly, then load the page.
+  const listTop = useRef<HTMLDivElement>(null)
+  const goToPage = (n: number) => {
+    if (n === page || n < 1) return
+    const el = listTop.current
+    if (el && el.getBoundingClientRect().top < 0) {
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' })
+    }
+    update({ page: n === 1 ? null : String(n) })
+  }
+  // Changes when a new page of results arrives — drives the list cross-fade.
+  const listKey = res.data ? `${res.data.page}:${res.data.items.map((p) => p.slug).join(',')}` : 'loading'
+
   const toggle = (key: 'therapy' | 'packaging', val: string) => {
     const cur = key === 'therapy' ? therapy : packaging
     const next = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]
@@ -116,7 +129,7 @@ export default function Category({ search = false, initialCategory }: { search?:
       <div className="container-x grid gap-8 py-8 lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block">{Sidebar}</aside>
 
-        <div className="min-w-0">
+        <div ref={listTop} className="min-w-0 scroll-mt-24">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <p className="text-sm">
               <span className="font-bold">{res.data?.total ?? '…'}</span> products
@@ -145,12 +158,22 @@ export default function Category({ search = false, initialCategory }: { search?:
             </label>
           </div>
 
-          <div className="space-y-4">
+          {/* While the next page loads, the current one dims; when it arrives, the list cross-fades as one unit. */}
+          <div className={`space-y-4 transition-opacity duration-200 ${res.loading && res.data ? 'pointer-events-none opacity-50' : ''}`} aria-busy={res.loading}>
             {res.loading && !res.data ? (
               Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-44" />)
             ) : res.data?.items.length ? (
-              <AnimatePresence mode="popLayout">
-                {res.data.items.map((p, i) => <ProductRow key={p.slug} product={p} index={i} />)}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={listKey}
+                  className="space-y-4"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {res.data.items.map((p, i) => <ProductRow key={p.slug} product={p} index={i} />)}
+                </motion.div>
               </AnimatePresence>
             ) : (
               <div className="card flex flex-col items-center p-6 text-center sm:p-12">
@@ -166,13 +189,14 @@ export default function Category({ search = false, initialCategory }: { search?:
 
           {pages > 1 && (
             <nav className="mt-8 flex items-center justify-center gap-2" aria-label="Pagination">
-              <button disabled={page <= 1} onClick={() => update({ page: String(page - 1) })} className="btn-ghost !px-3 !py-2"><ChevronLeft className="size-4" /> Prev</button>
+              <button disabled={page <= 1} onClick={() => goToPage(page - 1)} className="btn-ghost !px-3 !py-2"><ChevronLeft className="size-4" /> Prev</button>
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-                <button key={n} onClick={() => update({ page: n === 1 ? null : String(n) })} aria-current={n === page ? 'page' : undefined} className={`grid size-10 place-items-center rounded-xl text-sm font-semibold transition ${n === page ? 'bg-ink text-white' : 'border border-line hover:border-brand'}`}>
-                  {n}
+                <button key={n} onClick={() => goToPage(n)} aria-current={n === page ? 'page' : undefined} className={`relative grid size-10 place-items-center rounded-xl text-sm font-semibold transition-colors ${n === page ? 'text-white' : 'border border-line hover:border-brand'}`}>
+                  {n === page && <motion.span layoutId="page-pill" className="absolute inset-0 rounded-xl bg-ink" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                  <span className="relative">{n}</span>
                 </button>
               ))}
-              <button disabled={page >= pages} onClick={() => update({ page: String(page + 1) })} className="btn-ghost !px-3 !py-2">Next <ChevronRight className="size-4" /></button>
+              <button disabled={page >= pages} onClick={() => goToPage(page + 1)} className="btn-ghost !px-3 !py-2">Next <ChevronRight className="size-4" /></button>
             </nav>
           )}
         </div>

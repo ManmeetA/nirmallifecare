@@ -159,6 +159,10 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('product-images', 'product-images', true, 5242880, array['image/jpeg','image/png','image/webp','image/avif'])
 on conflict (id) do nothing;
 
+-- SELECT is needed too: upserts check for an existing file and the API reads back the row.
+drop policy if exists "admins read product images" on storage.objects;
+create policy "admins read product images" on storage.objects
+  for select to authenticated using (bucket_id = 'product-images' and public.is_admin());
 drop policy if exists "admins upload product images" on storage.objects;
 create policy "admins upload product images" on storage.objects
   for insert to authenticated with check (bucket_id = 'product-images' and public.is_admin());
