@@ -79,6 +79,25 @@ src/
   data/site.ts            company details — every [bracketed] placeholder from the mockup
 ```
 
+## Enquiry emails (Brevo)
+
+Every enquiry is saved to Supabase and then emailed through Brevo: an alert to the business (with Call, WhatsApp and admin buttons, reply goes straight to the buyer) and, when the buyer gave an email, a confirmation with their reference number. Emails are sent after the form responds, so a mail problem never loses an enquiry; failures are logged as `[email]` in the server logs.
+
+1. In Brevo, **Senders, domains & dedicated IPs → Domains**: add `nirmallifecare.com` and add the DNS records it shows (DKIM, DMARC, Brevo code) at the domain registrar. Without this, mail lands in spam.
+2. **Senders**: add the from address, e.g. `enquiries@nirmallifecare.com`.
+3. **SMTP & API → API keys**: create a key. If Brevo's *Authorised IPs* is on, allow the hosting provider's IPs or turn it off.
+4. Set `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, optionally `BREVO_SENDER_NAME` and `ENQUIRY_NOTIFY_EMAIL` (see `.env.example`) on the host and in `.env.local`, then redeploy / restart.
+
+Code: `src/app/actions/enquiry.ts` (validation, save, send), `src/lib/email/` (Brevo client and templates).
+
+## Google Search Console & Analytics (at launch)
+
+Set these in the hosting provider's environment variables (and `.env.local` for testing), then redeploy:
+
+- `NEXT_SITE_URL=https://www.nirmallifecare.com` (required for correct canonical links and sitemap).
+- **Search Console:** add the property for the www domain, choose *HTML tag* verification and copy the `content="…"` value into `NEXT_GOOGLE_SITE_VERIFICATION`. After it verifies, go to *Sitemaps* and submit `sitemap.xml`.
+- **Google Analytics:** create a GA4 property with a web data stream for the site and copy its Measurement ID (`G-…`) into `NEXT_GA_ID`. Analytics loads only on the public site (never in `/admin`), and the privacy policy switches to wording that mentions Google Analytics automatically. Leave it empty to keep analytics off.
+
 ## Before launch — client content still needed
 
 - Everything in `[brackets]` in `src/data/site.ts` (phone, email, GST, IEC, address, facts, director, story copy).

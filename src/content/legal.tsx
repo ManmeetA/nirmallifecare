@@ -2,6 +2,9 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { site } from '../data/site'
 
+// The policy describes Google Analytics only when it is switched on (NEXT_GA_ID is set).
+const analytics = Boolean(process.env.NEXT_GA_ID)
+
 /**
  * Privacy policy and terms of use content.
  *
@@ -46,8 +49,12 @@ export const privacy: LegalDoc = {
     <>This policy explains what personal data {site.name} collects through this website, why, who it is shared with, how long it is kept, and the rights you have over it. It is written to meet India’s Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.</>
   ),
   highlights: [
-    { title: 'Only what you type', text: 'We collect the details you enter in our enquiry forms — nothing else about you.' },
-    { title: 'No tracking', text: 'No analytics, advertising or tracking cookies on this website.' },
+    analytics
+      ? { title: 'Only what you need', text: 'We collect the details you enter in our enquiry forms, plus anonymous visit statistics.' }
+      : { title: 'Only what you type', text: 'We collect the details you enter in our enquiry forms — nothing else about you.' },
+    analytics
+      ? { title: 'No advertising', text: 'No advertising cookies. Google Analytics only counts visits, so we know which pages help.' }
+      : { title: 'No tracking', text: 'No analytics, advertising or tracking cookies on this website.' },
     { title: 'Never sold', text: 'We do not sell, rent or trade your personal data to anyone.' },
     { title: 'Your control', text: 'Ask us any time to see, correct or delete your data.' },
   ],
@@ -76,7 +83,7 @@ export const privacy: LegalDoc = {
               'Your requirement — products, strengths and quantities',
             ]}
           />
-          <p><strong>Information collected automatically.</strong> We do not use analytics, advertising or tracking tools. Our hosting provider records basic technical logs (such as IP address, browser type, the page requested and the time) to keep the website running and secure.</p>
+          <p><strong>Information collected automatically.</strong> {analytics ? <>We use Google Analytics to understand how visitors use this website — pages viewed, time spent, approximate location (city level), device and browser. It uses cookies and does not tell us who you are. You can block it in your browser’s cookie settings or with Google’s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">opt-out add-on</a>. We do not use advertising tools.</> : <>We do not use analytics, advertising or tracking tools.</>} Our hosting provider records basic technical logs (such as IP address, browser type, the page requested and the time) to keep the website running and secure.</p>
           <p>We do not ask for, and you should not send us, sensitive data such as health records, prescriptions of patients, passwords or bank card details through this website.</p>
         </>
       ),
@@ -117,8 +124,8 @@ export const privacy: LegalDoc = {
           <p>We share personal data only as needed to run this website and our business:</p>
           <Ul
             items={[
-              <><strong>Service providers</strong> who host this website and store enquiries in a secure cloud database (Supabase), acting on our instructions.</>,
-              <><strong>Google</strong>, if you view the map on our Contact page — the embedded map is provided by Google and governed by Google’s privacy policy.</>,
+              <><strong>Service providers</strong> who host this website and store enquiries in a secure cloud database (Supabase), and an email service (Brevo) that delivers enquiry confirmations and alerts, all acting on our instructions.</>,
+              <><strong>Google</strong>, if you view the map on our Contact page — the embedded map is provided by Google and governed by Google’s privacy policy.{analytics && <> Google also provides the Google Analytics service we use to measure visits.</>}</>,
               <><strong>WhatsApp (Meta)</strong>, only if you choose to message us on WhatsApp.</>,
               <><strong>Government authorities</strong> — such as drug control, tax or law-enforcement agencies — when we are required by law.</>,
             ]}
@@ -186,7 +193,10 @@ export const privacy: LegalDoc = {
       title: 'Cookies',
       body: (
         <p>
-          This website does not use advertising, analytics or tracking cookies. A login cookie is used only on the staff admin area, to keep authorised users signed in. The Google map on our Contact page may set its own cookies when it loads.
+          {analytics
+            ? 'This website uses Google Analytics cookies to count visits and understand which pages are useful. It does not use advertising cookies.'
+            : 'This website does not use advertising, analytics or tracking cookies.'}{' '}
+          A login cookie is used only on the staff admin area, to keep authorised users signed in. The Google map on our Contact page may set its own cookies when it loads.
         </p>
       ),
     },

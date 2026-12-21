@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCategory, getProduct, getProductParams } from '@/lib/catalog-server'
-import { breadcrumbJsonLd, pageOpenGraph, productJsonLd } from '@/lib/seo'
+import { breadcrumbJsonLd, clip, fitTitle, pageOpenGraph, productJsonLd } from '@/lib/seo'
 import JsonLd from '@/components/JsonLd'
 import ProductDetail from '@/views/ProductDetail'
 
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   if (!p) return { title: 'Product' }
   const path = `/products/${category}/${slug}`
   return {
-    title: `${p.name} — Wholesale Supplier in Ghaziabad`,
-    description: `Buy ${p.name} (${p.composition}, ${p.strength}, ${p.pack}) in bulk from Nirmal Lifecare, a licensed pharmaceutical wholesaler and distributor in Ghaziabad. Send an enquiry for the best wholesale price.`,
+    title: fitTitle(`${p.name} — Wholesale Supplier in Ghaziabad`, `${p.name} — Wholesaler, Ghaziabad`, `${p.name} Wholesale`, p.name),
+    description: clip(`Buy ${p.name} (${p.composition}, ${p.strength}, ${p.pack}) in bulk from Nirmal Lifecare, licensed pharma wholesaler in Ghaziabad. Enquire for rates.`),
     alternates: { canonical: path },
     openGraph: pageOpenGraph(path, p.images?.[0]),
   }

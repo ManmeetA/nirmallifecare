@@ -3,9 +3,9 @@ import { pageOpenGraph } from '@/lib/seo'
 import Products from '@/views/Products'
 
 export const metadata: Metadata = {
-  title: 'Medicines & Pharma Products — Wholesale Supply in Ghaziabad',
+  title: 'Wholesale Medicines in Ghaziabad',
   description:
-    'Wholesale tablets, capsules, injections, syrups, creams, eye & ear drops, cardiac & diabetic and oncology medicines from a licensed distributor in Ghaziabad. Send an enquiry for bulk rates.',
+    'Wholesale tablets, capsules, injections, syrups, drops, cardiac & diabetic medicines from a licensed distributor in Ghaziabad. Enquire for bulk rates.',
   alternates: { canonical: '/products' },
   openGraph: pageOpenGraph('/products'),
 }

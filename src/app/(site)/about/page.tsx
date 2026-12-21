@@ -3,9 +3,9 @@ import { pageOpenGraph } from '@/lib/seo'
 import About from '@/views/About'
 
 export const metadata: Metadata = {
-  title: 'About Us — Licensed Pharma Wholesaler & Distributor, Ghaziabad',
+  title: 'About Us — Pharma Distributor, Ghaziabad',
   description:
-    'Nirmal Lifecare is a licensed pharmaceutical wholesaler and distributor at Suchitra Complex, Dr Ambedkar Marg, Ghaziabad, holding Form 20B and 21B drug licences. GST and MSME (Udyam) registered since 2024.',
+    'Nirmal Lifecare is a licensed pharma wholesaler and distributor on Dr Ambedkar Marg, Ghaziabad, with Form 20B & 21B drug licences. GST & Udyam registered.',
   alternates: { canonical: '/about' },
   openGraph: pageOpenGraph('/about'),
 }

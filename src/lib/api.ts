@@ -10,6 +10,7 @@ import { categories, products, testimonials } from '../data/catalog'
 import { supabaseConfigured } from './supabase/config'
 import { supabaseBrowser } from './supabase/client'
 import { toCategory, toProduct, type ProductRow } from './supabase/mappers'
+import { submitEnquiry as submitEnquiryAction } from '../app/actions/enquiry'
 import type { Category, Enquiry, Paged, Product, ProductQuery, Testimonial } from './types'
 
 export class ApiError extends Error {
@@ -131,30 +132,10 @@ export const api = {
   },
 
   async submitEnquiry(e: Enquiry): Promise<{ id: string }> {
-    // The id is generated here because visitors may insert enquiries but not read them back (RLS).
-    const id = crypto.randomUUID()
-    const ref = `ENQ-${id.slice(0, 8).toUpperCase()}`
-    if (useMock) {
-      console.info('[mock] enquiry submitted', e)
-      return mock({ id: ref }, 900)
-    }
-    const { error } = await db().from('enquiries').insert({
-      id,
-      source: e.source,
-      requirement: e.requirement.trim(),
-      mobile: e.mobile,
-      email: e.email || null,
-      name: e.name || null,
-      title: e.title || null,
-      company: e.company || null,
-      buyer_type: e.buyerType || null,
-      country: e.country || null,
-      whatsapp: !!e.whatsapp,
-      product_slug: e.productSlug || null,
-      quantity: e.quantity ?? null,
-      unit: e.unit || null,
-    })
-    if (error) throw new ApiError('Could not send your enquiry. Please call or WhatsApp us instead.')
-    return { id: ref }
+    // Runs on the server: saves the enquiry and sends the Brevo emails (see app/actions/enquiry.ts).
+    const r = await submitEnquiryAction(e).catch(() => null)
+    if (!r) throw new ApiError('Could not send your enquiry. Please call or WhatsApp us instead.')
+    if (!r.ok) throw new ApiError(r.error)
+    return { id: r.id }
   },
 }

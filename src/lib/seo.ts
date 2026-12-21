@@ -10,6 +10,22 @@ export const SITE_URL = (process.env.NEXT_SITE_URL || 'http://localhost:3000').r
 
 export const absolute = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 
+/** Google shows about 60 title characters and 155 description characters. */
+const BRAND_SUFFIX = ' | Nirmal Lifecare'
+export const TITLE_MAX = 60 - BRAND_SUFFIX.length
+export const DESCRIPTION_MAX = 155
+
+/** Shortens text to `max` characters at a word boundary, so search snippets aren't cut mid-word. */
+export function clip(text: string, max = DESCRIPTION_MAX) {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '')}…`
+}
+
+/** First candidate that fits the title limit (before the " | Nirmal Lifecare" suffix). */
+export const fitTitle = (...candidates: string[]) => candidates.find((t) => t.length <= TITLE_MAX) ?? candidates[candidates.length - 1]
+
 /** Search phrases this site targets; reused in titles and descriptions. */
 export const LOCATION = 'Ghaziabad'
 

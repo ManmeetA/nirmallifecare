@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     NEXT_SUPABASE_URL: process.env.NEXT_SUPABASE_URL ?? '',
     NEXT_SUPABASE_ANON_KEY: process.env.NEXT_SUPABASE_ANON_KEY ?? '',
     NEXT_SITE_URL: process.env.NEXT_SITE_URL ?? '',
+    // Google Analytics ID; public by design (it appears in every page's HTML).
+    NEXT_GA_ID: process.env.NEXT_GA_ID ?? '',
   },
 }
 

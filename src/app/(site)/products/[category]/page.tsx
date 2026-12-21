@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCategories, getCategory } from '@/lib/catalog-server'
-import { breadcrumbJsonLd, pageOpenGraph } from '@/lib/seo'
+import { breadcrumbJsonLd, clip, fitTitle, pageOpenGraph } from '@/lib/seo'
 import JsonLd from '@/components/JsonLd'
 import Category, { CategoryHero } from '@/views/Category'
 
@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   if (!c) return { title: 'Products' }
   const path = `/products/${c.slug}`
   return {
-    title: `${c.name} Wholesaler & Distributor, Ghaziabad`,
-    description: `${c.description} Bulk supply of pharmaceutical ${c.name.toLowerCase()} from Nirmal Lifecare, a licensed wholesaler and distributor in Ghaziabad, Uttar Pradesh. Enquire for rates.`,
+    title: fitTitle(`${c.name} Wholesaler & Distributor, Ghaziabad`, `${c.name} Wholesaler in Ghaziabad`, `${c.name} Wholesaler`),
+    description: clip(`Bulk pharmaceutical ${c.name.toLowerCase()} from Nirmal Lifecare, a licensed wholesaler and distributor in Ghaziabad. ${c.description}`),
     alternates: { canonical: path },
     openGraph: pageOpenGraph(path),
   }
