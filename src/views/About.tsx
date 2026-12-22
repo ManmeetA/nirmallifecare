@@ -77,7 +77,7 @@ export default function About() {
         <Reveal delay={0.1}>
           <p className="eyebrow">Our story</p>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">A licensed wholesaler &amp; distributor buyers can rely on</h2>
-          <p className="mt-5 leading-relaxed text-muted">Nirmal Lifecare was set up in {site.since} by {site.proprietor} at Suchitra Complex, Dr Ambedkar Marg, Ghaziabad. The business is GST-registered and recognised as a micro enterprise under the Government of India’s Udyam (MSME) scheme.</p>
+          <p className="mt-5 leading-relaxed text-muted">Nirmal Lifecare was set up in {site.since} by {site.proprietor} at Suchitra Complex, Dr Ambedkar Marg, Ghaziabad. Together with Ashok Kumar, the team brings 30 years of combined experience in pharmaceutical marketing and manufacturing. The business is GST-registered and recognised as a micro enterprise under the Government of India’s Udyam (MSME) scheme.</p>
           <p className="mt-4 leading-relaxed text-muted">We hold Form 20B and 21B licences to sell and distribute drugs by wholesale, so we supply only to licensed pharmacies, hospitals, clinics, medical practitioners and distributors — with every sale under the supervision of a competent person, as the licences require.</p>
         </Reveal>
       </section>
@@ -138,19 +138,32 @@ export default function About() {
       </section>
 
       <section className="container-x py-12">
-        <Reveal>
-          <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
-            {/* Replace with proprietor photo */}
-            <div className="relative shrink-0">
-              <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-brand to-amber opacity-30 blur-xl" />
-              <div className="relative grid size-40 place-items-center rounded-full bg-mint text-sm font-semibold text-brand ring-8 ring-white">[Proprietor photo]</div>
-            </div>
-            <figure className="text-center md:text-left">
-              <Quote className="mx-auto size-10 text-amber md:mx-0" />
-              <blockquote className="mt-3 text-xl font-bold leading-snug sm:text-3xl">“{site.proprietorMessage}”</blockquote>
-              <figcaption className="mt-4 text-muted"><span className="font-semibold text-ink">{site.proprietor}</span> · Proprietor, Nirmal Lifecare</figcaption>
-            </figure>
-          </div>
+        <SectionHeading center eyebrow="Our team" title="The people behind Nirmal Lifecare" />
+        <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
+          {site.team.map((m, i) => (
+            <Reveal key={m.name} delay={i * 0.08}>
+              <article className="card h-full p-7">
+                <div className="flex items-center gap-4">
+                  <div className="grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-600 text-xl font-bold text-white ring-4 ring-mint" aria-hidden>
+                    {m.name.split(' ').map((w) => w[0]).join('')}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-xl font-bold">{m.name}</h3>
+                    <p className="text-sm font-semibold text-brand">{m.role}</p>
+                  </div>
+                </div>
+                <p className="mt-4 inline-flex rounded-full bg-mint px-3 py-1 text-xs font-semibold text-brand">{m.experience}</p>
+                <p className="mt-4 leading-relaxed text-muted">{m.text}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.1}>
+          <figure className="mx-auto mt-12 max-w-3xl text-center">
+            <Quote className="mx-auto size-10 text-amber" />
+            <blockquote className="mt-3 text-xl font-bold leading-snug sm:text-3xl">“{site.proprietorMessage}”</blockquote>
+            <figcaption className="mt-4 text-muted"><span className="font-semibold text-ink">{site.proprietor}</span> · Proprietor, Nirmal Lifecare</figcaption>
+          </figure>
         </Reveal>
       </section>
 

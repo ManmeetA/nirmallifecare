@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { site } from '@/data/site'
 import Testimonials from '@/views/Testimonials'
 
 export const metadata: Metadata = {
@@ -11,5 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
+  // Hidden from the site for now (see site.showTestimonials); the page code is kept.
+  if (!site.showTestimonials) notFound()
   return <Testimonials />
 }

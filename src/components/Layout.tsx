@@ -17,7 +17,7 @@ const NAV = [
   { to: '/', label: 'Home' },
   { to: '/products', label: 'Products & Services' },
   { to: '/about', label: 'About Us' },
-  { to: '/testimonials', label: 'Testimonials' },
+  ...(site.showTestimonials ? [{ to: '/testimonials', label: 'Testimonials' }] : []),
   { to: '/contact', label: 'Contact Us' },
 ]
 
@@ -142,7 +142,7 @@ function Footer() {
           <h3 className="font-semibold text-white">Company</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link className="hover:text-amber" href="/about">About Us</Link></li>
-            <li><Link className="hover:text-amber" href="/testimonials">Testimonials</Link></li>
+            {site.showTestimonials && <li><Link className="hover:text-amber" href="/testimonials">Testimonials</Link></li>}
             <li><Link className="hover:text-amber" href="/contact">Contact Us</Link></li>
             <li><Link className="hover:text-amber" href="/sitemap">Sitemap</Link></li>
           </ul>

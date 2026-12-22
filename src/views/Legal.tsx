@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, BadgeCheck, ChevronDown } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../lib/hooks'
+import { site } from '../data/site'
 import { privacy, terms, type LegalDoc } from '../content/legal'
 import { Breadcrumbs, PageHero, Reveal } from '../components/primitives'
 
@@ -138,7 +139,7 @@ export function Sitemap() {
         <div>
           <h2 className="mb-3 font-bold">Pages</h2>
           <ul className="space-y-2 text-sm">
-            {[['/', 'Home'], ['/products', 'Products & Services'], ['/about', 'About Us'], ['/testimonials', 'Testimonials'], ['/contact', 'Contact Us'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']].map(([to, l]) => (
+            {[['/', 'Home'], ['/products', 'Products & Services'], ['/about', 'About Us'], ...(site.showTestimonials ? [['/testimonials', 'Testimonials']] : []), ['/contact', 'Contact Us'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']].map(([to, l]) => (
               <li key={to}><Link href={to} className="text-brand hover:underline">{l}</Link></li>
             ))}
           </ul>

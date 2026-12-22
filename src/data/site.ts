@@ -5,9 +5,9 @@ export const site = {
   name: 'Nirmal Lifecare',
   tagline: 'Licensed pharmaceutical wholesaler & distributor',
   blurb: 'Licensed wholesale distributor of pharmaceutical tablets, capsules, injections and speciality medicines, based in Ghaziabad, Uttar Pradesh.',
-  phone: '+91 99712 22355',
-  phoneHref: 'tel:+919971222355',
-  whatsappHref: 'https://wa.me/919971222355',
+  phone: '+91 74282 92121',
+  phoneHref: 'tel:+917428292121',
+  whatsappHref: 'https://wa.me/917428292121',
   email: 'nirmallifecare99@gmail.com',
   emailHref: 'mailto:nirmallifecare99@gmail.com',
 
@@ -23,11 +23,15 @@ export const site = {
   udyam: 'UDYAM-UP-29-•••••88',
   trademark: { number: '6715198', status: 'Accepted & advertised', class: '35' },
   since: '2024',
+  // Testimonials page, menu links and home-page reviews. Hidden until real reviews are
+  // added in the admin; set to true to bring them all back (the code is kept).
+  showTestimonials: false,
 
   hours: '[Mon–Sat, 10:00–19:00]',
-  // Promises shown to buyers — change here once the business confirms exact figures.
-  replyWithin: 'one working day',
-  dispatchDays: 'Confirmed with your quote',
+  // Promises shown to buyers, as confirmed by the business.
+  replyWithin: '3 hours',
+  dispatchDays: 'Depends on availability & location',
+  minOrder: '1–2 boxes',
   paymentTerms: 'As agreed on your quote',
   contactPerson: 'Shashi Singh',
   designation: 'Proprietor',
@@ -39,7 +43,22 @@ export const site = {
     'https://www.google.com/maps/place/Suchita+Complex/@28.6637147,77.4342561,17z/data=!4m6!3m5!1s0x390cf1c8f342b2fb:0xc9458a7562f9afae!8m2!3d28.663554!4d77.4342531!16s%2Fg%2F11r8n9cxk',
   mapsEmbed: 'https://www.google.com/maps?q=28.663554,77.4342531&z=17&output=embed',
   proprietor: 'Shashi Singh',
-  proprietorMessage: '[A short message from the proprietor about the company’s commitment to buyers.]',
+  proprietorMessage: 'A product may take a little longer to reach you, but we never compromise on quality or quantity.',
+  // People behind the business, shown on the About page.
+  team: [
+    {
+      name: 'Shashi Singh',
+      role: 'Proprietor',
+      experience: '15 years in pharma marketing',
+      text: 'Shashi has spent 15 years in pharmaceutical marketing and runs Nirmal Lifecare on one rule: genuine quality and full quantity, with no compromise, even if that means a product takes a little longer to arrive.',
+    },
+    {
+      name: 'Ashok Kumar',
+      role: 'Manufacturing & quality',
+      experience: '15 years in pharma manufacturing',
+      text: 'Ashok brings 15 years of experience in pharmaceutical manufacturing. He knows how medicines are made and what to check, so every product we supply meets the standard our buyers expect.',
+    },
+  ],
   intro:
     'Nirmal Lifecare is a licensed pharmaceutical wholesaler and distributor based in Ghaziabad, Uttar Pradesh. Registered in 2024 and holding Form 20B and 21B wholesale drug licences, we supply tablets, capsules, injections and speciality medicines to pharmacies, hospitals, clinics and distributors.',
   // Developer credit in the footer.

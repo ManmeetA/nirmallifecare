@@ -348,7 +348,7 @@ export default function Home() {
       <Stats />
       <Welcome />
       <Why />
-      <Reviews />
+      {site.showTestimonials && <Reviews />}
       <EnquiryBand />
     </>
   )
