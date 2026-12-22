@@ -124,7 +124,7 @@ export const privacy: LegalDoc = {
           <p>We share personal data only as needed to run this website and our business:</p>
           <Ul
             items={[
-              <><strong>Service providers</strong> who host this website and store enquiries in a secure cloud database (Supabase), and an email service (Brevo) that delivers enquiry confirmations and alerts, all acting on our instructions.</>,
+              <><strong>Service providers</strong> who host this website and store enquiries in a secure cloud database (Supabase), and an email service (Brevo) that delivers enquiry alerts to our team, all acting on our instructions.</>,
               <><strong>Google</strong>, if you view the map on our Contact page — the embedded map is provided by Google and governed by Google’s privacy policy.{analytics && <> Google also provides the Google Analytics service we use to measure visits.</>}</>,
               <><strong>WhatsApp (Meta)</strong>, only if you choose to message us on WhatsApp.</>,
               <><strong>Government authorities</strong> — such as drug control, tax or law-enforcement agencies — when we are required by law.</>,

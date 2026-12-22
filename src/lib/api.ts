@@ -132,7 +132,7 @@ export const api = {
   },
 
   async submitEnquiry(e: Enquiry): Promise<{ id: string }> {
-    // Runs on the server: saves the enquiry and sends the Brevo emails (see app/actions/enquiry.ts).
+    // Runs on the server: saves the enquiry and emails an alert to the business (see app/actions/enquiry.ts).
     const r = await submitEnquiryAction(e).catch(() => null)
     if (!r) throw new ApiError('Could not send your enquiry. Please call or WhatsApp us instead.')
     if (!r.ok) throw new ApiError(r.error)

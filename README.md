@@ -81,14 +81,14 @@ src/
 
 ## Enquiry emails (Brevo)
 
-Every enquiry is saved to Supabase and then emailed through Brevo: an alert to the business (with Call, WhatsApp and admin buttons, reply goes straight to the buyer) and, when the buyer gave an email, a confirmation with their reference number. Emails are sent after the form responds, so a mail problem never loses an enquiry; failures are logged as `[email]` in the server logs.
+Every enquiry is saved to Supabase and then emailed through Brevo: an alert to the business only (with Call, WhatsApp, Email and admin buttons; replying goes straight to the buyer). Buyers are not sent any email. The alert is sent after the form responds, so a mail problem never loses an enquiry; failures are logged as `[email]` in the server logs.
 
 1. In Brevo, **Senders, domains & dedicated IPs → Domains**: add `nirmallifecare.com` and add the DNS records it shows (DKIM, DMARC, Brevo code) at the domain registrar. Without this, mail lands in spam.
 2. **Senders**: add the from address, e.g. `enquiries@nirmallifecare.com`.
 3. **SMTP & API → API keys**: create a key. If Brevo's *Authorised IPs* is on, allow the hosting provider's IPs or turn it off.
 4. Set `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, optionally `BREVO_SENDER_NAME` and `ENQUIRY_NOTIFY_EMAIL` (see `.env.example`) on the host and in `.env.local`, then redeploy / restart.
 
-Code: `src/app/actions/enquiry.ts` (validation, save, send), `src/lib/email/` (Brevo client and templates).
+Code: `src/app/actions/enquiry.ts` (validation, save, send), `src/lib/email/` (Brevo client and alert template).
 
 ## Google Search Console & Analytics (at launch)
 

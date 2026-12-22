@@ -6,7 +6,7 @@ import { supabaseConfigured } from '@/lib/supabase/config'
 import { supabasePublic } from '@/lib/supabase/server'
 import { getProduct } from '@/lib/catalog-server'
 import { notifyRecipients, sendEmail } from '@/lib/email/brevo'
-import { enquiryAlert, enquiryAutoReply } from '@/lib/email/templates'
+import { enquiryAlert } from '@/lib/email/templates'
 import type { Enquiry } from '@/lib/types'
 
 export type EnquiryResult = { ok: true; id: string } | { ok: false; error: string }
@@ -61,7 +61,7 @@ function tooMany(ip: string) {
   return recent.length > LIMIT
 }
 
-/** Saves an enquiry, then emails the business and (if an email was given) the buyer via Brevo. */
+/** Saves an enquiry, then alerts the business by email via Brevo. Buyers are not emailed. */
 export async function submitEnquiry(input: Enquiry): Promise<EnquiryResult> {
   const e = clean(input)
   if (!e) return { ok: false, error: 'Please check your details and try again.' }
@@ -98,19 +98,12 @@ export async function submitEnquiry(input: Enquiry): Promise<EnquiryResult> {
     console.info('[enquiry] Supabase not configured; enquiry not stored', ref)
   }
 
-  // Emails go out after the response, so the buyer isn't kept waiting and a mail
+  // The alert goes out after the response, so the buyer isn't kept waiting and a mail
   // problem can never make a saved enquiry look like it failed.
   after(async () => {
     const productName = e.productSlug ? (await getProduct(e.productSlug).catch(() => undefined))?.name : undefined
     const alert = enquiryAlert(e, ref, productName)
-    const jobs = [
-      sendEmail({ ...alert, to: notifyRecipients, replyTo: e.email ? { email: e.email, name: e.name } : undefined, tags: ['enquiry-alert'] }),
-    ]
-    if (e.email) {
-      const reply = enquiryAutoReply(e, ref, productName)
-      jobs.push(sendEmail({ ...reply, to: [{ email: e.email, name: e.name }], replyTo: notifyRecipients[0], tags: ['enquiry-auto-reply'] }))
-    }
-    await Promise.all(jobs)
+    await sendEmail({ ...alert, to: notifyRecipients, replyTo: e.email ? { email: e.email, name: e.name } : undefined, tags: ['enquiry-alert'] })
   })
 
   return { ok: true, id: ref }
