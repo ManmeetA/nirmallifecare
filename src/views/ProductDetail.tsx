@@ -163,7 +163,7 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
             <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }} className="max-w-3xl py-6 leading-relaxed text-ink/80">
               {tab === 'Description' && (
                 <>
-                  <p>{p.description ?? '[Product description — therapeutic use, manufacturer, storage conditions and any prescription requirement. Keep to 3–5 short sentences.]'}</p>
+                  <p>{p.description ?? `${p.name} (${p.composition}, ${p.strength}), supplied in packs of ${p.pack}.`}</p>
                   <p className="mt-5 flex items-start gap-3 rounded-xl bg-cream px-4 py-3 text-sm text-amber-900">
                     <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
                     Prescription medicine. Supplied only to licensed pharmacies, hospitals and distributors.
@@ -180,8 +180,6 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
                     ['Selling unit', p.unit],
                     ['Packaging', p.packaging],
                     ['Therapy area', p.therapy.join(', ')],
-                    ['Manufacturer', '[Manufacturer]'],
-                    ['Storage', '[Storage conditions]'],
                   ].map(([k, v], i) => (
                     <div key={k} className={`grid grid-cols-[110px_1fr] sm:grid-cols-[180px_1fr] ${i % 2 ? 'bg-white' : 'bg-mist/60'}`}>
                       <dt className="px-4 py-3 text-muted">{k}</dt>
