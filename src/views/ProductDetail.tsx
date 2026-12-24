@@ -166,7 +166,10 @@ export default function ProductDetail({ initialProduct, initialCategory }: { ini
                   <p>{p.description ?? `${p.name} (${p.composition}, ${p.strength}), supplied in packs of ${p.pack}.`}</p>
                   <p className="mt-5 flex items-start gap-3 rounded-xl bg-cream px-4 py-3 text-sm text-amber-900">
                     <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
-                    Prescription medicine. Supplied only to licensed pharmacies, hospitals and distributors.
+                    {/* Supplements are not prescription medicines; other products carry it only when their description says so. */}
+                    {p.therapy.includes('Supplement')
+                      ? 'Health supplement. Supplied to pharmacies, hospitals and distributors.'
+                      : `${/prescription medicine/i.test(p.description ?? '') ? 'Prescription medicine. ' : ''}Supplied only to licensed pharmacies, hospitals and distributors.`}
                   </p>
                 </>
               )}

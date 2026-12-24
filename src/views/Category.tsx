@@ -13,7 +13,7 @@ import { ProductRow } from '../components/ProductCard'
 import { Breadcrumbs, PageHero, Skeleton } from '../components/primitives'
 import Select from '../components/Select'
 
-const THERAPY = ['Cardiac', 'Diabetic', 'Thyroid', 'Gastro', 'Anti-infective', 'Ophthalmic', 'Dermatology', 'Analgesic']
+const THERAPY = ['Analgesic', 'Anti-allergic', 'Anti-infective', 'Anti-inflammatory', 'Diabetic', 'Gastro', 'Neuro', 'Supplement']
 const PACKAGING = ['Strip', 'Box', 'Bottle', 'Vial', 'Tube']
 const PAGE_SIZE = 6
 

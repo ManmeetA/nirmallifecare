@@ -3,14 +3,14 @@
 import { useRef } from 'react'
 import Link from 'next/link'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, BadgeCheck, Compass, Eye, Handshake, HeartHandshake, IndianRupee, Quote, Scale, Stethoscope, TrendingUp } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Compass, Eye, HeartHandshake, IndianRupee, Quote, Scale, Stethoscope } from 'lucide-react'
 import { site } from '../data/site'
 import { useUI } from '../context/ui'
 import ProductArt from '../components/ProductArt'
 import { Breadcrumbs, PageHero, Reveal, SectionHeading, Tilt } from '../components/primitives'
 
 // One icon per entry in site.values, in the same order.
-const VALUE_ICONS = [BadgeCheck, Scale, Handshake, HeartHandshake, IndianRupee, Stethoscope, TrendingUp]
+const VALUE_ICONS = [BadgeCheck, Scale, HeartHandshake, IndianRupee, Stethoscope]
 
 const STEPS = [
   { t: 'Send enquiry', d: 'Share products, strength and quantity by form, call or WhatsApp.' },
@@ -109,7 +109,7 @@ export default function About() {
             {site.values.map((v, i) => {
               const Icon = VALUE_ICONS[i] ?? BadgeCheck
               return (
-                <li key={v.name} className="card flex w-full gap-4 p-5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] lg:flex-col lg:gap-3">
+                <li key={v.name} className="card flex w-full gap-4 p-5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(20%-0.8rem)] lg:flex-col lg:gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint text-brand"><Icon className="size-5" /></span>
                   <div className="min-w-0">
                     <h4 className="font-bold">{v.name}</h4>

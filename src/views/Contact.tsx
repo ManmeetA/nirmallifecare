@@ -47,7 +47,7 @@ export default function Contact() {
 
   const info = [
     { Icon: MapPin, t: 'Address', body: <>{site.addressLine}<br />{site.cityLine}</>, link: { href: site.mapsHref, label: 'Get directions' } },
-    { Icon: Phone, t: 'Phone & WhatsApp', body: <><a href={site.phoneHref} className="hover:text-brand">{site.phone}</a><br /><span className="text-muted">{site.hours}</span></>, link: { href: site.whatsappHref, label: 'Chat on WhatsApp' } },
+    { Icon: Phone, t: 'Phone & WhatsApp', body: <><a href={site.phoneHref} className="hover:text-brand">{site.phone}</a>{site.hours && <><br /><span className="text-muted">{site.hours}</span></>}</>, link: { href: site.whatsappHref, label: 'Chat on WhatsApp' } },
     { Icon: Mail, t: 'Email', body: <a href={site.emailHref} className="break-all hover:text-brand">{site.email}</a> },
     {
       Icon: FileCheck2,

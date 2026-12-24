@@ -38,7 +38,7 @@ export default async function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.1 }}>Licensed Pharmaceutical Wholesaler &amp; Distributor</div>
           <div style={{ fontSize: 34, marginTop: 18, color: 'rgba(255,255,255,0.8)' }}>
-            Tablets · Capsules · Injections · Speciality medicines at bulk rates
+            Tablets · Capsules · Oral solutions · Diabetes medicines at bulk rates
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 28, fontSize: 26, color: 'rgba(255,255,255,0.75)' }}>

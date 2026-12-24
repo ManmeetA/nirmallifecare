@@ -24,8 +24,8 @@ const NAV = [
 const FOOTER_PRODUCTS = [
   { to: '/products/tablets', label: 'Tablets' },
   { to: '/products/capsules', label: 'Capsules' },
-  { to: '/products/injections', label: 'Injections' },
-  { to: '/products/cardiac-diabetic', label: 'Cardiac & Diabetic' },
+  { to: '/products/syrups', label: 'Syrups & Oral Solutions' },
+  { to: '/products/cardiac-diabetic', label: 'Diabetic Care' },
 ]
 
 const isActive = (pathname: string, to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`))

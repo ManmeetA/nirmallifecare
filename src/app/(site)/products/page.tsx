@@ -5,7 +5,7 @@ import Products from '@/views/Products'
 export const metadata: Metadata = {
   title: 'Wholesale Medicines in Ghaziabad',
   description:
-    'Wholesale tablets, capsules, injections, syrups, drops, cardiac & diabetic medicines from a licensed distributor in Ghaziabad. Enquire for bulk rates.',
+    'Wholesale tablets, capsules, oral solutions and diabetes medicines from a licensed distributor in Ghaziabad. Enquire for bulk rates.',
   alternates: { canonical: '/products' },
   openGraph: pageOpenGraph('/products'),
 }

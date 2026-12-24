@@ -60,7 +60,7 @@ function Hero() {
             ))}
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }} className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Tablets, capsules, injections and speciality medicines from licensed manufacturers — supplied at bulk rates from Ghaziabad, under Form 20B and 21B wholesale drug licences.
+            Tablets, capsules, oral solutions and diabetes medicines from licensed manufacturers — supplied at bulk rates from Ghaziabad, under Form 20B and 21B wholesale drug licences.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95 }} className="mt-8 max-w-xl">
             <SearchBox size="lg" placeholder="Search by brand, molecule or category" />
@@ -187,7 +187,8 @@ const TABS = [
   { key: 'all', label: 'All' },
   { key: 'tablets', label: 'Tablets' },
   { key: 'capsules', label: 'Capsules' },
-  { key: 'injections', label: 'Injections' },
+  { key: 'syrups', label: 'Oral solutions' },
+  { key: 'cardiac-diabetic', label: 'Diabetic care' },
 ]
 
 function Popular() {
@@ -202,7 +203,7 @@ function Popular() {
           title="Popular products"
           action={
             <div className="flex w-full gap-1 overflow-x-auto rounded-full border border-line bg-white p-1 [scrollbar-width:none] sm:w-auto">
-              {TABS.map((t) => (
+              {TABS.filter((t) => t.key === 'all' || !data || data.some((p) => p.category === t.key)).map((t) => (
                 <button key={t.key} onClick={() => setTab(t.key)} className={`relative grow whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition sm:grow-0 sm:px-4 ${tab === t.key ? 'text-white' : 'text-ink hover:text-brand'}`}>
                   {tab === t.key && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
                   <span className="relative">{t.label}</span>
@@ -270,7 +271,7 @@ function Welcome() {
 
 const WHY = [
   { Icon: FileCheck2, title: 'Licensed sourcing', body: 'Stock from licensed manufacturers, with batch number and expiry shared on every invoice.' },
-  { Icon: IndianRupee, title: 'Clear bulk pricing', body: 'Per-strip and per-box rates up front, with slab pricing for larger quantities.' },
+  { Icon: IndianRupee, title: 'Clear bulk pricing', body: 'Clear rates on your quote before you order, with slab pricing for larger quantities.' },
   { Icon: PackageCheck, title: 'Reliable dispatch', body: 'Packed to protect strips and vials, dispatched promptly with batch and expiry details on the invoice.' },
   { Icon: Headphones, title: 'One point of contact', body: 'A named person handles your enquiry from quote to delivery, on call, email or WhatsApp.' },
 ]

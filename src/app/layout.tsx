@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: '%s | Nirmal Lifecare',
   },
   description:
-    'Licensed pharma wholesaler & distributor in Ghaziabad. Tablets, capsules, injections and speciality medicines at bulk rates for pharmacies and hospitals.',
+    'Licensed pharma wholesaler & distributor in Ghaziabad. Tablets, capsules, oral solutions and diabetes medicines at bulk rates for pharmacies and hospitals.',
   applicationName: 'Nirmal Lifecare',
   openGraph: { siteName: 'Nirmal Lifecare', type: 'website', locale: 'en_IN' },
   twitter: { card: 'summary_large_image' },

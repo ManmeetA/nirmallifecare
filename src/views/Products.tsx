@@ -37,7 +37,7 @@ export default function Products() {
         <h1 className="mt-4 break-words text-3xl font-extrabold min-[380px]:text-4xl sm:text-5xl">
           Products <span className="text-gradient">&</span> Services
         </h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted">Browse our full range by category. Every product page lists strength, pack size and rate — send an enquiry for bulk pricing.</p>
+        <p className="mt-4 max-w-2xl text-lg text-muted">Browse our full range by category. Every product page lists composition, strength and pack size — send an enquiry for today’s rates.</p>
       </PageHero>
 
       {/* Sticky category jump bar */}

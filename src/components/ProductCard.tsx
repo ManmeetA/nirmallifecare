@@ -23,7 +23,7 @@ export const formOf = (p: Product): Form => FORM_BY_CATEGORY[p.category] ?? 'tab
 
 const LABEL: Record<Form, string> = {
   tablet: 'Tablets', capsule: 'Capsules', injection: 'Injections', syrup: 'Syrups',
-  cream: 'Creams', drops: 'Drops', cardiac: 'Cardiac & Diabetic', oncology: 'Oncology',
+  cream: 'Creams', drops: 'Drops', cardiac: 'Diabetic Care', oncology: 'Oncology',
 }
 export const formLabel = (p: Product) => LABEL[formOf(p)]
 

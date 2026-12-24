@@ -50,7 +50,7 @@ export const privacy: LegalDoc = {
   ),
   highlights: [
     analytics
-      ? { title: 'Only what you need', text: 'We collect the details you enter in our enquiry forms, plus anonymous visit statistics.' }
+      ? { title: 'Only what we need', text: 'We collect the details you enter in our enquiry forms, plus anonymous visit statistics.' }
       : { title: 'Only what you type', text: 'We collect the details you enter in our enquiry forms — nothing else about you.' },
     analytics
       ? { title: 'No advertising', text: 'No advertising cookies. Google Analytics only counts visits, so we know which pages help.' }
