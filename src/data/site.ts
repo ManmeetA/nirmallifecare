@@ -44,6 +44,20 @@ export const site = {
   mapsEmbed: 'https://www.google.com/maps?q=28.663554,77.4342531&z=17&output=embed',
   proprietor: 'Shashi Singh',
   proprietorMessage: 'A product may take a little longer to reach you, but we never compromise on quality or quantity.',
+  // Brand line, mission, vision, values and philosophy, as supplied by the business.
+  brandLine: 'Your Trusted Partner in Healthcare',
+  mission: 'To deliver authentic, high-quality medical products through reliable distribution, ethical business practices, competitive pricing, and exceptional customer service.',
+  vision: 'To become a leading and trusted name in the healthcare industry by delivering quality medical products and innovative healthcare solutions, contributing to a healthier and better society.',
+  philosophy: 'Healthcare is not just a business; it is a responsibility. We believe that every medical product we supply contributes to someone’s health, safety, and well-being.',
+  values: [
+    { name: 'Quality', text: 'Delivering genuine, safe, and reliable medical products.' },
+    { name: 'Integrity', text: 'Conducting business with honesty and transparency.' },
+    { name: 'Trust', text: 'Building long-term relationships with customers and suppliers.' },
+    { name: 'Customer satisfaction', text: 'Understanding and fulfilling healthcare needs.' },
+    { name: 'Affordability', text: 'Making quality medical products accessible at competitive prices.' },
+    { name: 'Commitment', text: 'Supporting healthcare professionals in delivering better patient care.' },
+    { name: 'Growth', text: 'Continuously improving and expanding our healthcare services.' },
+  ],
   // People behind the business, shown on the About page.
   team: [
     {

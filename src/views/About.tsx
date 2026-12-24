@@ -3,11 +3,14 @@
 import { useRef } from 'react'
 import Link from 'next/link'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Compass, Eye, HeartHandshake, Quote } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Compass, Eye, Handshake, HeartHandshake, IndianRupee, Quote, Scale, Stethoscope, TrendingUp } from 'lucide-react'
 import { site } from '../data/site'
 import { useUI } from '../context/ui'
 import ProductArt from '../components/ProductArt'
 import { Breadcrumbs, PageHero, Reveal, SectionHeading, Tilt } from '../components/primitives'
+
+// One icon per entry in site.values, in the same order.
+const VALUE_ICONS = [BadgeCheck, Scale, Handshake, HeartHandshake, IndianRupee, Stethoscope, TrendingUp]
 
 const STEPS = [
   { t: 'Send enquiry', d: 'Share products, strength and quantity by form, call or WhatsApp.' },
@@ -83,21 +86,46 @@ export default function About() {
       </section>
 
       <section className="bg-mist/70 py-12">
-        <div className="container-x grid gap-5 md:grid-cols-3">
-          {[
-            { Icon: Compass, t: 'Mission', d: '[Mission statement — one or two sentences.]' },
-            { Icon: Eye, t: 'Vision', d: '[Vision statement — one or two sentences.]' },
-            { Icon: HeartHandshake, t: 'Values', d: 'Genuine products, honest pricing, and replies you can count on.' },
-          ].map(({ Icon, t, d }, i) => (
-            <Reveal key={t} delay={i * 0.08}>
-              <div className="group card relative h-full overflow-hidden p-7 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/10">
-                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand to-amber transition-transform duration-500 group-hover:scale-x-100" />
-                <Icon className="size-8 text-brand" />
-                <h3 className="mt-4 text-xl font-bold">{t}</h3>
-                <p className="mt-2 text-muted">{d}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div className="container-x">
+          <SectionHeading center eyebrow={site.brandLine} title="What we stand for" />
+          <div className="grid gap-5 md:grid-cols-2">
+            {[
+              { Icon: Compass, t: 'Our mission', d: site.mission },
+              { Icon: Eye, t: 'Our vision', d: site.vision },
+            ].map(({ Icon, t, d }, i) => (
+              <Reveal key={t} delay={i * 0.08}>
+                <div className="group card relative h-full overflow-hidden p-7 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/10">
+                  <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand to-amber transition-transform duration-500 group-hover:scale-x-100" />
+                  <Icon className="size-8 text-brand" />
+                  <h3 className="mt-4 text-xl font-bold">{t}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <h3 className="mt-12 text-center text-2xl font-bold">Our core values</h3>
+          <ul className="mt-6 flex flex-wrap justify-center gap-4">
+            {site.values.map((v, i) => {
+              const Icon = VALUE_ICONS[i] ?? BadgeCheck
+              return (
+                <li key={v.name} className="card flex w-full gap-4 p-5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] lg:flex-col lg:gap-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint text-brand"><Icon className="size-5" /></span>
+                  <div className="min-w-0">
+                    <h4 className="font-bold">{v.name}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{v.text}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+
+          <Reveal>
+            <figure className="mt-12 rounded-3xl bg-ink px-6 py-10 text-center text-white sm:px-12">
+              <figcaption className="text-xs font-semibold uppercase tracking-widest text-amber">Our business philosophy</figcaption>
+              <blockquote className="mx-auto mt-4 max-w-3xl text-lg font-semibold leading-relaxed sm:text-2xl">“{site.philosophy}”</blockquote>
+            </figure>
+          </Reveal>
         </div>
       </section>
 

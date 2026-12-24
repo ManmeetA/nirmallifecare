@@ -136,7 +136,8 @@ function Footer() {
       <div className="container-x relative grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo light sub={false} />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">{site.blurb}</p>
+          <p className="mt-4 font-semibold text-white">{site.brandLine}</p>
+          <p className="mt-2 max-w-xs text-sm leading-relaxed">{site.blurb}</p>
         </div>
         <div>
           <h3 className="font-semibold text-white">Company</h3>
